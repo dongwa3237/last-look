@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "last_look"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

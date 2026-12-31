@@ -1,0 +1,15 @@
+1
+00:00:01,000 --> 00:00:03,500
+Some mornings ask for nothing.
+
+2
+00:00:07,875 --> 00:00:10,200
+Just water, and a little time.
+
+3
+00:00:12,100 --> 00:00:13,000
+Enough for you and for whoever wakes up next.
+
+4
+00:00:15,200 --> 00:00:17,500
+Halden. Mornings, unhurried.

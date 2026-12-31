@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "last_look",
+      "front_man": "review_supervisor",
+      "aliases": [
+        "last_look",
+        "review_supervisor"
+      ],
+      "url": "last_look"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

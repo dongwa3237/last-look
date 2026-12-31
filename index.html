@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Look: check a finished film before delivery</title>
+<meta name="claude:search" content="Last Look checks a finished film before delivery. Open an MP4 and it measures loudness, black frames, held pictures, color tag and caption timing in the browser, marks faults on a film strip, and builds a revision request. A video quality control tool for editors and ad producers, shown with a sample kettle advert.">
+<meta name="description" content="Measures every frame, the whole mix and the caption timing of a finished film in your browser, then helps you write the revision request. The film is never uploaded.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#findings-heading">Skip to the findings</a>
+<header class="top">
+  <p class="mark">Last Look</p>
+  <nav aria-label="On this page"><a href="#findings-heading">Findings</a><a href="#request-heading">Request</a><a href="#assistant">Ask the desk</a></nav>
+</header>
+
+<main>
+  <section class="lead">
+    <h1>Check the film before the client does.</h1>
+    <p>Open a finished cut. Last Look measures every frame, the whole mix and the caption timing, then writes the revision request with you. The film stays in this browser.</p>
+    <div class="controls">
+      <label class="pick primary" for="film-file">Open a film<input id="film-file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v"></label>
+      <label class="pick" for="caption-file">Add captions<input id="caption-file" type="file" accept=".srt,.vtt,text/vtt"></label>
+      <label class="field" for="destination">Destination <select id="destination"></select></label>
+    </div>
+    <p id="message" class="message" role="status">Loading the sample film…</p>
+    <progress id="progress" max="1" value="0" aria-label="Checking the film"></progress>
+  </section>
+
+  <section class="bench" aria-label="Film">
+    <figure class="viewer">
+      <video id="player" controls playsinline preload="auto"></video>
+      <figcaption><span id="film-name"></span><span id="clock" class="code">00:00:00:00</span></figcaption>
+    </figure>
+    <div class="sheet">
+      <h2>Film sheet</h2>
+      <table id="film-sheet"><thead><tr><th scope="col">Item</th><th scope="col">Measured</th><th scope="col">Wanted</th><th scope="col"><span class="hidden">Result</span></th></tr></thead><tbody></tbody></table>
+      <p id="basis" class="fine"></p>
+    </div>
+  </section>
+
+  <section class="strip" aria-labelledby="strip-heading">
+    <h2 id="strip-heading">The strip</h2>
+    <p class="fine">Select a mark or a shot to go to that frame.</p>
+    <div class="lanes">
+      <span class="lane-name">Picture</span><div id="lane-picture" class="lane picture"></div>
+      <span class="lane-name">Loudness</span><div id="lane-sound" class="lane sound"></div>
+      <span class="lane-name">Captions</span><div id="lane-captions" class="lane captions"></div>
+      <div id="playhead" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="desk">
+    <section aria-labelledby="findings-heading">
+      <h2 id="findings-heading" tabindex="-1">Findings <span id="tally" class="tally"></span></h2>
+      <ol id="findings"></ol>
+      <form id="note-form">
+        <h3>Add what only you can see</h3>
+        <p class="fine">Story, props that change between shots, the wrong car. Last Look cannot judge these.</p>
+        <label for="note-text">Note at <span id="note-time" class="code">00:00:00:00</span></label>
+        <textarea id="note-text" rows="2" maxlength="240" required></textarea>
+        <button type="submit">Add note</button>
+      </form>
+    </section>
+    <section class="request" aria-labelledby="request-heading">
+      <h2 id="request-heading">Revision request</h2>
+      <div id="request" class="paper"></div>
+      <div class="controls">
+        <button id="copy" type="button">Copy request</button>
+        <button id="save" type="button" class="plain">Save as text</button>
+        <span id="copied" role="status"></span>
+      </div>
+    </section>
+  </div>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the desk</h2>
+    <p>A review supervisor with sound, picture, caption and request desks. Ask what to fix first, change a decision, or have the request rewritten for the person who will receive it.</p>
+    <p class="fine">The desks get your messages, the measurements, your notes and the caption text. They never get the picture or the sound. This text goes to the AI provider you choose below, with your own key.</p>
+    <p id="assistant-status" role="status">Connecting the desk… If this message stays, it could not load. Everything above still works.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>What it checks: loudness and true peak, picture size, color tag, black frames, held pictures, sound gaps, caption timing and reading speed. What it cannot check: story, continuity, spelling inside the picture, and rights.</p>
+  <p>The sample film is an invented advert made for this site, with six faults planted in it. <a href="https://github.com/cognizant-ai-labs/agentic-web">Built on the Open Agentic Web profile.</a></p>
+</footer>
+</body>
+</html>

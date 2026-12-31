@@ -1,0 +1,90 @@
+{
+  "brand": "Last Look",
+  "networks": [
+    {
+      "name": "last_look",
+      "front_man": "review_supervisor",
+      "hocon": "./last_look.network.json",
+      "description": "Reviews a finished film before delivery, and compares measurements with a destination.",
+      "tags": [
+        "film",
+        "quality control",
+        "captions",
+        "loudness"
+      ],
+      "sample_queries": [
+        "What has to be fixed before this goes out?",
+        "Why does the film sound quiet, and what should the mixer do?",
+        "Show me the black flash.",
+        "This is going to European TV instead. What changes?",
+        "Write the request for Mina, our editor. Friendly, but the must fix items have to be clear.",
+        "My other film is 1920 by 1080 at -19 LUFS with peaks at -0.4. Is it fine for online?",
+        "Does the kettle look the same in every shot?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "last_look",
+    "front_man": "review_supervisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#17211d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "last_look",
+        "front_man": "review_supervisor",
+        "aliases": [
+          "last_look",
+          "review_supervisor"
+        ],
+        "url": "last_look"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_review",
+      "get_sound",
+      "get_shots",
+      "get_captions",
+      "check_delivery",
+      "set_destination",
+      "decide_finding",
+      "add_note",
+      "jump_to",
+      "word_request"
+    ]
+  }
+}
