@@ -131,3 +131,13 @@ test("reworded text never outlives the fix it was written for", () => {
   review.setProfile("online");
   assert.match(review.requestText(), /to reach -14 LUFS/);
 });
+
+test("rewording one item keeps the others, and says what still has the page's wording", () => {
+  const review = new Review(film());
+  const first = review.wordRequest({ opening: "Hi Mina.", items: [{ id: "black-1", ask: "Please close the gap." }] });
+  assert.deepEqual(first.notReworded.sort(), ["delivery-color", "delivery-loudness"]);
+  const second = review.wordRequest({ opening: "", items: [{ id: "delivery-loudness", ask: "Please raise the mix by 7.0 dB." }] });
+  assert.deepEqual(second.notReworded, ["delivery-color"]);
+  assert.match(second.request, /Hi Mina\./);
+  assert.match(second.request, /Please close the gap/);
+});

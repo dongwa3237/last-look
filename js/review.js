@@ -188,10 +188,11 @@ export class Review {
         return this.refuse(`${item.id} is not in this request. Use the ids of findings marked must_fix or recommended.`, "items");
       }
     }
-    this.opening = opening.trim();
-    this.asks = Object.fromEntries(items.map((item) => [item.id, { text: item.ask.trim(), fix: open.get(item.id).fix }]));
+    this.opening = opening.trim() || this.opening;
+    Object.assign(this.asks, Object.fromEntries(items.map((item) => [item.id, { text: item.ask.trim(), fix: open.get(item.id).fix }])));
     this.changed();
-    return { ok: true, version: this.version, request: this.requestText() };
+    const notReworded = [...open.values()].filter((finding) => finding.desk !== "reviewer" && this.asks[finding.id]?.fix !== finding.fix).map((finding) => finding.id);
+    return { ok: true, version: this.version, notReworded, request: this.requestText() };
   }
 
   requestText() {

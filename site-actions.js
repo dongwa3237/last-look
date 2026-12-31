@@ -96,14 +96,14 @@ const ACTIONS = [
   },
   {
     name: "word_request",
-    description: "Change the wording of the revision request on the page. Give an opening line and, for each finding to reword, its id and the new request. The page keeps the list of items, timecodes and measured values itself, and refuses unknown ids. Findings left out keep the page's own wording. Returns the full request.",
+    description: "Change the wording of the revision request on the page. Give an opening line and, for each finding to reword, its id and the new request. The page keeps the list of items, timecodes and measured values itself, and refuses unknown ids. Findings left out keep the wording they have. Returns the full request, and notReworded with the ids that still have the page's own wording.",
     effect: "write",
     inputSchema: {
       type: "object",
       additionalProperties: false,
       required: ["opening", "items"],
       properties: {
-        opening: { type: "string", maxLength: 400, description: "One or two sentences to the person who will make the changes. Empty for none." },
+        opening: { type: "string", maxLength: 400, description: "One or two sentences to the person who will make the changes, about the whole list and not one topic. Empty keeps the current one." },
         items: {
           type: "array",
           maxItems: 60,
