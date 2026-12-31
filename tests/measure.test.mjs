@@ -119,3 +119,15 @@ test("decisions, notes and refusals", () => {
   assert.match(review.requestText(), /suitcase/);
   assert.equal(timecode(4.0416667, 24), "00:00:04:01");
 });
+
+test("reworded text never outlives the fix it was written for", () => {
+  const review = new Review(film());
+  review.wordRequest({ opening: "Hi Mina.", items: [{ id: "delivery-loudness", ask: "Raise the mix by 7.0 dB to reach -14 LUFS." }, { id: "black-1", ask: "Please close the gap." }] });
+  review.setProfile("ebu");
+  const text = review.requestText();
+  assert.doesNotMatch(text, /-14 LUFS/);
+  assert.match(text, /Lower the whole mix by 2\.0 dB/);
+  assert.match(text, /Please close the gap/);
+  review.setProfile("online");
+  assert.match(review.requestText(), /to reach -14 LUFS/);
+});

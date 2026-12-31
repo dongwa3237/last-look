@@ -58,7 +58,8 @@ export class Review {
     const add = (id, desk, decision, time, title, measured, wanted, fix) => list.push({
       id, desk, time, at: time === null ? "Whole film" : at(time), title, measured, wanted, fix,
       decision: this.decisions[id] || decision,
-      ask: this.asks[id] || fix,
+      // Reworded text holds only while the fix it was written for is unchanged.
+      ask: this.asks[id]?.fix === fix ? this.asks[id].text : fix,
     });
     const values = {
       integrated: film.sound?.integrated ?? undefined,
@@ -188,7 +189,7 @@ export class Review {
       }
     }
     this.opening = opening.trim();
-    this.asks = Object.fromEntries(items.map((item) => [item.id, item.ask.trim()]));
+    this.asks = Object.fromEntries(items.map((item) => [item.id, { text: item.ask.trim(), fix: open.get(item.id).fix }]));
     this.changed();
     return { ok: true, version: this.version, request: this.requestText() };
   }
